@@ -1,8 +1,9 @@
 import streamlit as st
 import requests
+import os
 
 # --- Config & State ---
-API_URL = "http://127.0.0.1:8000"
+API_URL = os.getenv("BACKEND_URL", "http://127.0.0.1:8000")
 
 if 'user' not in st.session_state:
     st.session_state['user'] = None
